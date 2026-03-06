@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ValueHub Pricing — ValueCore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple:      #9966FF;
+      --purple-dark: #7C3AED;
+      --teal:        #0DC8D5;
+      --teal-dark:   #0AAAB5;
+      --pink:        #FF3499;
+      --cyan:        #70DDFF;
+
+      --bg:          #070D1C;
+      --bg-card:     #0C1526;
+      --bg-elevated: #111E38;
+      --bg-highlight:#1A3A7A;
+
+      --text:        #FFFFFF;
+      --text-sec:    rgba(255,255,255,0.75);
+      --text-ter:    rgba(255,255,255,0.55);
+      --text-dim:    rgba(255,255,255,0.35);
+
+      --border:      rgba(255,255,255,0.08);
+      --border-sec:  rgba(255,255,255,0.12);
+
+      --radius-sm:   8px;
+      --radius-md:   14px;
+      --radius-lg:   22px;
+      --radius-xl:   30px;
+
+      --grad-accent: linear-gradient(135deg, #7C3AED, #0DC8D5);
+      --grad-purple: linear-gradient(135deg, #9966FF, #6D28D9);
+
+      /* Tier colors */
+      --bronze: #CD7F32;
+      --bronze-light: #E8A04A;
+      --silver: #A0A9B8;
+      --silver-light: #C8D0DB;
+      --gold:   #F0C040;
+      --gold-light: #F5D56A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Figtree', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(7, 13, 28, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--grad-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-word {
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text);
+    }
+
+    .logo-word span { color: var(--teal); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-sec);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 20px;
+      border-radius: 200px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1.5px solid var(--border-sec);
+      color: var(--text-sec);
+    }
+
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.28); color: var(--text); }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #070D1C;
+      box-shadow: 0 0 18px rgba(13,200,213,0.35);
+    }
+
+    .btn-teal:hover { background: var(--teal-dark); box-shadow: 0 0 26px rgba(13,200,213,0.5); }
+
+    /* ── Hero ── */
+    .hero {
+      text-align: center;
+      padding: 96px 32px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 500px;
+      background: radial-gradient(ellipse, rgba(121,58,237,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(153,102,255,0.14);
+      border: 1px solid rgba(153,102,255,0.3);
+      border-radius: 200px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--purple);
+      animation: blink 1.8s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5.5vw, 68px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      background: var(--grad-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 500;
+      color: var(--text-sec);
+      max-width: 560px;
+      margin: 0 auto 40px;
+    }
+
+    /* ── Toggle ── */
+    .billing-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 64px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-sec);
+    }
+
+    .toggle-track {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-sec);
+      border-radius: 200px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .toggle-track.annual { background: rgba(13,200,213,0.25); border-color: var(--teal); }
+
+    .toggle-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      background: var(--text-dim);
+      border-radius: 50%;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .toggle-track.annual .toggle-knob {
+      transform: translateX(20px);
+      background: var(--teal);
+    }
+
+    .save-badge {
+      background: rgba(13,200,213,0.15);
+      border: 1px solid rgba(13,200,213,0.3);
+      color: var(--teal);
+      border-radius: 200px;
+      padding: 2px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Pricing Grid ── */
+    .pricing-section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px 120px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    /* ── Card ── */
+    .price-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border);
+      padding: 36px 30px 40px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+    }
+
+    .price-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Tier color accents */
+    .price-card.bronze { border-color: rgba(205,127,50,0.3); }
+    .price-card.bronze:hover { border-color: rgba(205,127,50,0.6); box-shadow: 0 12px 48px rgba(205,127,50,0.14); }
+    .price-card.bronze::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--bronze), var(--bronze-light));
+    }
+
+    .price-card.silver { border-color: rgba(160,169,184,0.3); }
+    .price-card.silver:hover { border-color: rgba(160,169,184,0.6); box-shadow: 0 12px 48px rgba(160,169,184,0.14); }
+    .price-card.silver::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--silver), var(--silver-light));
+    }
+
+    .price-card.gold {
+      border-color: rgba(240,192,64,0.35);
+      background: linear-gradient(160deg, #0C1526 60%, rgba(240,192,64,0.04) 100%);
+    }
+    .price-card.gold:hover { border-color: rgba(240,192,64,0.65); box-shadow: 0 12px 56px rgba(240,192,64,0.16); }
+    .price-card.gold::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #C9960C, var(--gold), var(--gold-light));
+    }
+
+    /* Popular badge */
+    .popular-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--grad-accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 200px;
+    }
+
+    /* Tier header */
+    .tier-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tier-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .tier-icon.bronze { background: rgba(205,127,50,0.15); }
+    .tier-icon.silver { background: rgba(160,169,184,0.15); }
+    .tier-icon.gold   { background: rgba(240,192,64,0.15); }
+
+    .tier-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .tier-name.bronze { color: var(--bronze-light); }
+    .tier-name.silver { color: var(--silver-light); }
+    .tier-name.gold   { color: var(--gold-light); }
+
+    /* Tagline */
+    .tier-tagline {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    /* Description */
+    .tier-desc {
+      font-size: 14px;
+      color: var(--text-ter);
+      line-height: 1.55;
+      margin-bottom: 24px;
+      min-height: 56px;
+    }
+
+    /* Divider */
+    .card-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 24px;
+    }
+
+    /* Features */
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      margin-bottom: 32px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-sec);
+      line-height: 1.4;
+    }
+
+    .check-icon {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .check-icon.bronze { background: rgba(205,127,50,0.18); color: var(--bronze-light); }
+    .check-icon.silver { background: rgba(160,169,184,0.18); color: var(--silver-light); }
+    .check-icon.gold   { background: rgba(240,192,64,0.18);  color: var(--gold-light); }
+
+    .check-icon svg { width: 10px; height: 10px; }
+
+    /* Pricing */
+    .price-block {
+      margin-bottom: 24px;
+    }
+
+    .price-amount {
+      font-size: clamp(36px, 4vw, 48px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .price-amount sup {
+      font-size: 0.45em;
+      vertical-align: super;
+      font-weight: 700;
+      margin-right: 2px;
+    }
+
+    .price-period {
+      font-size: 14px;
+      color: var(--text-ter);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    /* CTA buttons */
+    .btn-bronze {
+      background: linear-gradient(135deg, var(--bronze), var(--bronze-light));
+      color: #1a0e00;
+      box-shadow: 0 0 18px rgba(205,127,50,0.28);
+    }
+    .btn-bronze:hover { box-shadow: 0 0 28px rgba(205,127,50,0.45); }
+
+    .btn-silver {
+      background: linear-gradient(135deg, #7D8899, var(--silver-light));
+      color: #0b1120;
+      box-shadow: 0 0 18px rgba(160,169,184,0.2);
+    }
+    .btn-silver:hover { box-shadow: 0 0 28px rgba(160,169,184,0.35); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #C9960C, var(--gold), var(--gold-light));
+      color: #1a0e00;
+      box-shadow: 0 0 22px rgba(240,192,64,0.32);
+    }
+    .btn-gold:hover { box-shadow: 0 0 34px rgba(240,192,64,0.5); }
+
+    .card-cta {
+      width: 100%;
+      justify-content: center;
+      padding: 13px 24px;
+      font-size: 15px;
+      border-radius: var(--radius-md);
+    }
+
+    /* ── Feature Comparison ── */
+    .comparison-section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px 120px;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 16px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 20px;
+      height: 2px;
+      background: var(--purple);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-size: clamp(24px, 3vw, 38px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 48px;
+      text-align: center;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .compare-table thead th {
+      padding: 14px 20px;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border-sec);
+    }
+
+    .compare-table thead th:first-child {
+      text-align: left;
+      color: var(--text-ter);
+      font-weight: 600;
+    }
+
+    .compare-table thead th.col-bronze { color: var(--bronze-light); }
+    .compare-table thead th.col-silver { color: var(--silver-light); }
+    .compare-table thead th.col-gold   { color: var(--gold-light); background: rgba(240,192,64,0.05); border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+
+    .compare-table tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    .compare-table tbody tr:hover { background: rgba(255,255,255,0.03); }
+
+    .compare-table tbody td {
+      padding: 14px 20px;
+      color: var(--text-sec);
+      vertical-align: middle;
+    }
+
+    .compare-table tbody td:first-child {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .compare-table tbody td.col-gold {
+      background: rgba(240,192,64,0.04);
+    }
+
+    .check { color: #22C55E; font-size: 16px; }
+    .cross { color: rgba(255,255,255,0.2); font-size: 16px; }
+    .cell-center { text-align: center; }
+
+    /* ── FAQ ── */
+    .faq-section {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 32px 120px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+
+    .faq-q {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      user-select: none;
+    }
+
+    .faq-q svg {
+      flex-shrink: 0;
+      color: var(--purple);
+      transition: transform 0.2s;
+    }
+
+    .faq-item.open .faq-q svg { transform: rotate(45deg); }
+
+    .faq-a {
+      font-size: 14px;
+      color: var(--text-ter);
+      line-height: 1.65;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding-top: 12px;
+    }
+
+    /* ── CTA Banner ── */
+    .cta-section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px 120px;
+    }
+
+    .cta-banner {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-sec);
+      border-radius: var(--radius-xl);
+      padding: 64px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(121,58,237,0.18) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(26px, 3.5vw, 44px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .cta-banner h2 span {
+      background: var(--grad-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cta-banner p {
+      color: var(--text-ter);
+      font-size: 16px;
+      max-width: 480px;
+      margin: 0 auto 32px;
+    }
+
+    .cta-btns {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: #040812;
+      border-top: 1px solid var(--border);
+      padding: 48px 32px 32px;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-top: 10px;
+      max-width: 220px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .footer-col h4 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 14px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col a {
+      font-size: 13px;
+      color: var(--text-ter);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--text); }
+
+    .footer-bottom {
+      max-width: 1120px;
+      margin: 32px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-dim);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom a {
+      color: var(--text-dim);
+      text-decoration: none;
+    }
+
+    .footer-bottom a:hover { color: var(--text-ter); }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .hero { padding: 64px 20px 48px; }
+      .pricing-section, .comparison-section, .faq-section, .cta-section { padding-left: 20px; padding-right: 20px; }
+      .cta-banner { padding: 40px 24px; }
+      .compare-table { font-size: 12px; }
+      .compare-table thead th, .compare-table tbody td { padding: 10px 12px; }
+      .footer-links { gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="https://benjamsb.github.io/valuehub-page/" class="logo">
+        <div class="logo-mark">VC</div>
+        <span class="logo-word">Value<span>Core</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="https://benjamsb.github.io/valuehub-page/">Product</a></li>
+        <li><a href="#" class="active">Pricing</a></li>
+        <li><a href="#">Customers</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#" class="btn btn-ghost">Sign in</a>
+        <a href="#" class="btn btn-teal">Get Started Free</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <header class="hero">
+    <div class="eyebrow">
+      <span class="eyebrow-dot"></span>
+      ValueClub Membership
+    </div>
+    <h1>Simple Pricing.<br /><em>Serious Value.</em></h1>
+    <p class="hero-sub">Unlock proven customer value drivers and arm your team with verified metrics — starting free.</p>
+
+    <div class="billing-toggle" id="billingToggle">
+      <span>Monthly</span>
+      <div class="toggle-track" id="toggleTrack" onclick="toggleBilling()">
+        <div class="toggle-knob" id="toggleKnob"></div>
+      </div>
+      <span>Annual <span class="save-badge">Save 20%</span></span>
+    </div>
+  </header>
+
+  <!-- ── Pricing Cards ── -->
+  <section class="pricing-section">
+    <div class="pricing-grid">
+
+      <!-- Bronze -->
+      <div class="price-card bronze">
+        <div class="tier-header">
+          <div class="tier-icon bronze">🥉</div>
+          <div class="tier-name bronze">Bronze</div>
+        </div>
+        <div class="tier-tagline">Stop guessing!</div>
+        <p class="tier-desc">Select one category and see the top 5 proven value drivers that customers are achieving.</p>
+        <div class="card-divider"></div>
+        <ul class="feature-list">
+          <li>
+            <span class="check-icon bronze">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5.5l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Top 5 Metrics for 1 Category
+          </li>
+          <li>
+            <span class="check-icon bronze">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5.5l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Best and Average % &amp; $ Improvement Metrics
+          </li>
+          <li>
+            <span class="check-icon bronze">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5.5l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Download as PDF for QBRs
+          </li>
+        </ul>
+        <div class="price-block">
+          <div class="price-amount"><sup>$</sup>0</div>
+          <div class="price-period">forever — no credit card needed</div>
+        </div>
+        <a href="#" class="btn btn-bronze card-cta">Start Free</a>
+      </div>
+
+      <!-- Silver -->
+      <div class="price-card silver">
+        <div class="popular-badge">Most Popular</div>
+        <div class="tier-header">
+          <div class="tier-icon silver">🥈</div>
+          <div class="tier-name silver">Silver</div>
+        </div>
+        <div class="tier-tagline">Plug the Gap!</div>
+        <p class="tier-desc">Identify gaps in your reference base and equip your team with verified metrics for every vertical.</p>
+        <div class="card-divider"></div>
+        <ul class="feature-list">
+          <li>
+            <span class="check-icon silver">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5.5l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Unlimited Access to ValueHub for you + 5 Competitors in your category
+          </li>
+          <li>
+            <span class="check-icon silver">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5.5l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            "Reference Gap" Analysis of where you win, where you lose
+          </li>
+          <li>
+            <span class="check-icon silver">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5.5l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            5 Seat License
+          </li>
+        </ul>
+        <div class="price-block">
+          <div class="price-amount" id="silverPrice"><sup>$</sup>499</div>
+          <div class="price-period" id="silverPeriod">per month, billed monthly</div>
+        </div>
+        <a href="#" class="btn btn-silver card-cta">Get Silver</a>
+      </div>
+
+      <!-- Gold -->
+      <div class="price-card gold">
+        <div class="tier-header">
+          <div class="tier-icon gold">🥇</div>
+          <div class="tier-name gold">Gold</div>
+        </div>
+        <div class="tier-tagline">Join the 'Value Elite'!</div>
+        <p class="tier-desc">Gain unlimited access to the data and insights ValueHub has to offer.</p>
+        <div class="card-divider"></div>
+        <ul class="feature-list">
+          <li>
+            <span class="check-icon gold">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5.5l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Unlimited Access to ValueHub for you + all other companies
+          </li>
+          <li>
+            <span class="check-icon gold">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5.5l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Buyer-side Insights into all categories
+          </li>
+          <li>
+            <span class="check-icon gold">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5.5l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Unlimited License
+          </li>
+        </ul>
+        <div class="price-block">
+          <div class="price-amount" id="goldPrice"><sup>$</sup>999</div>
+          <div class="price-period" id="goldPeriod">per month, billed monthly</div>
+        </div>
+        <a href="#" class="btn btn-gold card-cta">Go Gold</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Comparison Table ── -->
+  <section class="comparison-section">
+    <div style="text-align:center">
+      <div class="section-label">Compare Plans</div>
+      <h2 class="section-title">Everything you get,<br />side by side</h2>
+    </div>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th class="cell-center col-bronze">Bronze</th>
+          <th class="cell-center col-silver">Silver</th>
+          <th class="cell-center col-gold">Gold</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Access to ValueHub</td>
+          <td class="cell-center">1 Category</td>
+          <td class="cell-center">Full + 5 Competitors</td>
+          <td class="cell-center col-gold">Full + All Companies</td>
+        </tr>
+        <tr>
+          <td>Top Metrics</td>
+          <td class="cell-center">Top 5 (1 Category)</td>
+          <td class="cell-center">All Metrics</td>
+          <td class="cell-center col-gold">All Metrics</td>
+        </tr>
+        <tr>
+          <td>% &amp; $ Improvement Data</td>
+          <td class="cell-center"><span class="check">✓</span></td>
+          <td class="cell-center"><span class="check">✓</span></td>
+          <td class="cell-center col-gold"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Reference Gap Analysis</td>
+          <td class="cell-center"><span class="cross">—</span></td>
+          <td class="cell-center"><span class="check">✓</span></td>
+          <td class="cell-center col-gold"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Buyer-side Insights</td>
+          <td class="cell-center"><span class="cross">—</span></td>
+          <td class="cell-center"><span class="cross">—</span></td>
+          <td class="cell-center col-gold"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>PDF Export for QBRs</td>
+          <td class="cell-center"><span class="check">✓</span></td>
+          <td class="cell-center"><span class="check">✓</span></td>
+          <td class="cell-center col-gold"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Seats</td>
+          <td class="cell-center">1</td>
+          <td class="cell-center">5</td>
+          <td class="cell-center col-gold">Unlimited</td>
+        </tr>
+        <tr>
+          <td>Price</td>
+          <td class="cell-center">Free</td>
+          <td class="cell-center">$499/mo</td>
+          <td class="cell-center col-gold">$999/mo</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section class="faq-section">
+    <div style="text-align:center; margin-bottom:48px">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Common questions</h2>
+    </div>
+
+    <div class="faq-item open">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Can I upgrade or downgrade my plan at any time?
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="faq-a">Yes. You can upgrade or downgrade your ValueClub membership at any time. Changes take effect at the start of your next billing cycle, and you won't be charged twice.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        What counts as a "competitor" in the Silver plan?
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="faq-a">A competitor is any company within your selected product category that you want to benchmark against. You can choose up to 5 competitors and swap them out at any time.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Is the Bronze plan really free — no credit card?
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="faq-a">Absolutely. The Bronze tier is free forever with no credit card required. It's designed to give your team immediate, actionable value before you commit to a paid plan.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        What is "Reference Gap" Analysis?
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="faq-a">Reference Gap Analysis compares your verified customer metrics against competitor benchmarks to pinpoint exactly where your reference base is stronger — and where competitors have an edge — so your team can focus efforts where it matters most.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Do you offer custom enterprise plans?
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="faq-a">Yes. If your organization needs custom seat counts, SSO, dedicated support, or tailored SLAs, contact our sales team and we'll scope a plan that fits.</div>
+    </div>
+  </section>
+
+  <!-- ── CTA Banner ── -->
+  <section class="cta-section">
+    <div class="cta-banner">
+      <h2>Ready to prove your <span>value</span>?</h2>
+      <p>Start free today — no credit card required. Upgrade when you're ready to go deeper.</p>
+      <div class="cta-btns">
+        <a href="#" class="btn btn-teal" style="padding:13px 28px; font-size:15px; border-radius:14px">Get Started Free</a>
+        <a href="https://benjamsb.github.io/valuehub-page/" class="btn btn-ghost" style="padding:13px 28px; font-size:15px; border-radius:14px">See the Product</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="https://benjamsb.github.io/valuehub-page/" class="logo">
+          <div class="logo-mark">VC</div>
+          <span class="logo-word">Value<span>Core</span></span>
+        </a>
+        <p>Helping revenue teams prove and communicate value at every stage of the deal.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#">ValueHub</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Changelog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Customers</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Docs</a></li>
+            <li><a href="#">Security</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 ValueCore, Inc. All rights reserved.</span>
+      <div style="display:flex;gap:20px">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Billing toggle
+    let isAnnual = false;
+
+    function toggleBilling() {
+      isAnnual = !isAnnual;
+      const track = document.getElementById('toggleTrack');
+      track.classList.toggle('annual', isAnnual);
+
+      const silverPrice  = document.getElementById('silverPrice');
+      const silverPeriod = document.getElementById('silverPeriod');
+      const goldPrice    = document.getElementById('goldPrice');
+      const goldPeriod   = document.getElementById('goldPeriod');
+
+      if (isAnnual) {
+        silverPrice.innerHTML  = '<sup>$</sup>399';
+        silverPeriod.textContent = 'per month, billed annually ($4,788/yr)';
+        goldPrice.innerHTML    = '<sup>$</sup>799';
+        goldPeriod.textContent = 'per month, billed annually ($9,588/yr)';
+      } else {
+        silverPrice.innerHTML  = '<sup>$</sup>499';
+        silverPeriod.textContent = 'per month, billed monthly';
+        goldPrice.innerHTML    = '<sup>$</sup>999';
+        goldPeriod.textContent = 'per month, billed monthly';
+      }
+    }
+
+    // FAQ accordion
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+  </script>
+
+</body>
+</html>
